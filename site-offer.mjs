@@ -605,7 +605,7 @@ export function refreshShared(html) {
     .replace('<script src="app.js"', '<link rel="stylesheet" href="ai-services.css?v=9.0"><link rel="stylesheet" href="assets/css/concierge-chat.css?v=1"><script src="app.js"')
     .replace('href="/check">Claim territory', 'href="/contact">Contact')
     .replace('href="check.html">Claim territory', 'href="/contact">Contact')
-    .replace('</head>', '<link rel="stylesheet" href="signature.css?v=6"></head>')
+    .replace('</head>', '<link rel="stylesheet" href="signature.css?v=7"></head>')
     .replace('</body>', '<script src="assets/js/concierge-chat.js?v=1" defer></script></body>')
     .replace('Specialist talent, performance coaching and AI intelligence', 'Core headhunting (one company per sector), coaching &amp; 7 AI systems')
     .replace('Strict single-client territory exclusivity across the UK.', 'Working with one organisation per sector at a time across the UK.')
