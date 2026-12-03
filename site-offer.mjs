@@ -94,6 +94,7 @@ export const aiGroups = [
           'Live in Power CRM: owner Service Desk briefing surfacing overdue cases, missing stage evidence and drafts awaiting review.',
           'Live in Power CRM: mobile jobs pipeline with direct stage placement and visible stage-move feedback.',
           'Tested locally · walkthrough available: pre-meeting brief, TXT/VTT/SRT transcript recap & commitment saving, plus downloadable client follow-ups and recruitment briefs.',
+          'Tested locally · walkthrough available: reply suppression — recording an opt-out marks a prospect Do not contact, blocking subsequent outreach drafts and sending.',
           'Tested locally · walkthrough available: Client shortlist decisions — expiring scoped link with PIN option where clients mark Interested / Not suitable and notes for recruiter review.'
         ]
       },
@@ -210,15 +211,15 @@ export const aiGroups = [
       workflow: 'Enter Industry and Area in Find and research businesses to view Google Maps trading locations, website registration checks and Companies House officers/PSCs alongside separately labelled account contacts, before saving a reviewed prospect.',
       result: 'Regional directors build clean target maps backed by verifiable UK source links, active quote reminders and won-deal handover proposals.'
     },
-    outcomeLine: 'Search by industry and area. See which businesses trade locally, review their website and company records, and decide who to follow up.',
+    outcomeLine: 'Find businesses by industry and area. Use dated prospect evidence to prepare and review outreach. When a reply comes in, record the decision and give the follow-up an owner and a date.',
     short: 'Find businesses by industry and area.',
-    plainBenefit: 'Search by industry and area. See which businesses trade locally, review their website and company records, and decide who to follow up.',
+    plainBenefit: 'Find businesses by industry and area. Use dated prospect evidence to prepare and review outreach. When a reply comes in, record the decision and give the follow-up an owner and a date.',
     cardCopy: 'Find businesses by industry and area, then review the evidence.',
-    actionSummary: 'Run Find and research businesses by Industry and Area, inspect trading location vs Companies House evidence, and review before adding a prospect.',
-    description: 'Brings together Find and research businesses (Google Maps trading locations, website registration checks, Companies House officers/PSCs and account relationship mapping) plus Opportunity Radar, UK Planning Data, Find a Tender, 14-day stale alerts and won-deal proposals.',
-    benefit: 'Distinguish verified local trading addresses from registered parent offices, keep registry officers distinct from account contacts and convert evidence into owned follow-ups.',
+    actionSummary: 'Run Find and research businesses by Industry and Area, prepare outreach from dated prospect evidence, or record a reply decision with owner and date.',
+    description: 'Find businesses by industry and area. Use dated prospect evidence to prepare and review outreach. When a reply comes in, record the decision and give the follow-up an owner and a date — with optional Gmail lookup kept as an on-demand, read-only pilot under Requires provider setup.',
+    benefit: 'Distinguish verified local trading addresses from registered parent offices, prepare evidence-led outreach and turn replies into owned, dated follow-ups.',
     statusBadge: 'Tested locally · walkthrough available · Requires provider setup',
-    whatYouCanTry: 'Tested locally · walkthrough available: Find and research businesses by Industry & Area (Google Maps trading locations, website evidence and Companies House officers/PSCs with matched/unconfirmed/unavailable states), Account relationships mapping, Opportunity Radar follow-ups, UK Planning Data & Find a Tender lookup, 14-day stale flags and Delivery proposal builder. Requires provider setup: live production Google Maps/Companies House API activation, first live Opportunity Radar feed and mailbox outreach sending.',
+    whatYouCanTry: 'Tested locally · walkthrough available: Find and research businesses by Industry & Area (Google Maps trading locations, website evidence and Companies House officers/PSCs), dated-evidence prospect outreach review, reply decisions (giving follow-ups an owner and date or marking opt-outs Do not contact), Account relationships mapping, Opportunity Radar follow-ups, UK Planning Data & Find a Tender lookup, 14-day stale flags and Delivery proposal builder. Requires provider setup: Gmail lookup (an on-demand, read-only pilot for a configured owner and mailbox where the owner selects and reviews the message before creating a CRM task), live Google Maps/Companies House API activation and first live Opportunity Radar feed.',
     ctaLabel: 'Request a Sales & Intelligence walkthrough',
     leadDiscovery: {
       badge: 'Tested locally · walkthrough available · Live provider keys Require provider setup',
@@ -270,9 +271,10 @@ export const aiGroups = [
     ],
     featureGroups: [
       ['Find and research businesses (Tested locally · walkthrough available)', 'Primary Industry and Area search returning Google Maps trading locations, website check states (matched, unconfirmed, unavailable), Companies House company numbers/SIC codes/officers/PSCs and an explicit review-and-save gate. Tested locally in standalone Sales Intelligence (32 passing unit tests) and Power CRM.'],
+      ['Dated outreach & reply decisions (Tested locally · walkthrough available)', 'Use dated prospect evidence to prepare and review outreach before queueing in Personal AI Team. When a reply comes in, record the decision and give the follow-up a named owner and due date — repeating the action reuses the existing linked task cleanly.'],
+      ['Gmail reply lookup pilot (Requires provider setup)', 'An on-demand, read-only pilot for a configured owner and mailbox. Returns recent candidate messages for the saved prospect address; the owner selects and reviews the message before creating any CRM task. Remains Requires provider setup until verified in production.'],
       ['Companies House officers vs Account contacts', 'Displays active officers and PSCs from Companies House in their own evidence block while recording operational contacts (hiring managers, budget owners) and supporting notes separately under Account Relationships.'],
-      ['Opportunity Radar: hiring signal to follow-up', 'Reviews dated hiring evidence from an approved source with ranking reason and source link; owner acceptance adds a dated follow-up on a matching existing prospect (reusing existing tasks on repeat submissions).'],
-      ['Market Intelligence: UK Planning & Tenders', 'Searches England Planning Data (top 10 of up to 100 matching records) and Find a Tender (up to 300 notices by region) across UK towns/cities or full NI postcodes with direct official source links.'],
+      ['Opportunity Radar, UK Planning & Tenders', 'Reviews dated Opportunity Radar hiring signals alongside England Planning Data (top 10 of up to 100 matching records) and Find a Tender (up to 300 notices by region) with direct official source links.'],
       ['Action Queue, quote tracking & Delivery proposals', 'Flags opportunities untouched for 14 days alongside overdue quotes (1 tracked quote limit), keeps outreach drafts human-approved and creates Delivery proposals for recorded wins.']
     ],
     marketIntelligence: {
@@ -316,7 +318,7 @@ export const aiGroups = [
       'Delivered win proposals ready for Automation Studio approval and Business Delivery'
     ],
     inDevelopment: [
-      'Requires provider setup: production activation of live Google Maps Places and Companies House keys in live client tenants, first live Opportunity Radar hiring feed and connected mailbox sending.',
+      'Requires provider setup: Gmail lookup (an on-demand, read-only pilot for a configured owner and mailbox where the owner selects and reviews the message before creating a CRM task), production activation of live Google Maps Places and Companies House keys in client tenants, and first live Opportunity Radar hiring feed.',
       'Planned: scheduled background web monitoring, automated contact enrichment and registry webhooks.'
     ],
     extra: 'Find and research businesses, Account Relationships, UK Planning/Tender search, Prospect Intelligence, Opportunity Radar follow-ups and Delivery proposals are Tested locally · walkthrough available (backed by 32 passing tests); production API keys, live Opportunity Radar feeds and live mailbox sending Require provider setup.',

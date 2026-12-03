@@ -300,6 +300,23 @@ try {
         throw Error(`Missing ${sel} on ${routePath}`);
       }
     }
+    const pageCopy = await page.locator('main').innerText();
+    if (routePath === '/crm' && (!/opt-out/i.test(pageCopy) || !pageCopy.includes('Do not contact'))) {
+      throw Error('/crm must show that an opt-out marks a prospect Do not contact');
+    }
+    if (routePath === '/sales-intelligence') {
+      if (!pageCopy.includes('Find businesses by industry and area. Use dated prospect evidence to prepare and review outreach. When a reply comes in, record the decision and give the follow-up an owner and a date.')) {
+        throw Error('/sales-intelligence missing required concise outreach-to-reply workflow');
+      }
+      if (!pageCopy.includes('on-demand, read-only pilot') || !pageCopy.includes('Requires provider setup')) {
+        throw Error('/sales-intelligence must describe Gmail lookup as an on-demand, read-only pilot under Requires provider setup');
+      }
+    }
+  }
+  await page.goto(origin + '/');
+  const homeMainCopy = await page.locator('main').innerText();
+  if (/gmail|do not contact|opt-out/i.test(homeMainCopy)) {
+    throw Error('Homepage should stay simple without supporting Gmail/opt-out detail');
   }
   for (const [legacy, dest] of [['/intelligence.html', '/platforms'], ['/academy', '/coaching'], ['/demo', '/dashboard']]) {
     const r = await page.request.get(origin + legacy, { maxRedirects: 0 });
