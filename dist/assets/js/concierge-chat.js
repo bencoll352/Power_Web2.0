@@ -269,7 +269,7 @@ window.POWERUP_CHAT_CONFIG = window.POWERUP_CHAT_CONFIG || {
       renderOptions([{ label: 'Check Sector Exclusivity / Hire a Leader', onClick: startPath1 }]);
       return;
     }
-    if (/rpo|multi|branch|coaching|crm|ai|platform|automation|sales|marketing/.test(q)) {
+    if (/rpo|multi|team|division|coaching|crm|ai|platform|automation|sales|marketing/.test(q)) {
       addMessage('bot', 'We pair exclusive hiring with commercial coaching and 7 AI & business systems across Find & Win, Manage & Retain, and Deliver & Scale.');
       renderOptions([{ label: 'Explore Coaching & AI Platforms', onClick: startPath2 }]);
       return;

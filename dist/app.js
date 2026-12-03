@@ -535,7 +535,7 @@ if (form) {
       const timing = String(d.get('timing') || '').trim();
       const rawMessage = String(d.get('message') || '').trim();
       const extraLines = [];
-      if (territory) extraLines.push(`Target UK territory/branch: ${territory}`);
+      if (territory) extraLines.push(`Target UK territory or division: ${territory}`);
       if (priorityFocus && !partnershipFields?.hidden) extraLines.push(`Priority: ${priorityFocus}`);
       if (timing && !partnershipFields?.hidden) extraLines.push(`Timing: ${timing}`);
       return {
@@ -557,7 +557,7 @@ if (form) {
       const priorityFocus = String(d.get('priority_focus') || '').trim();
       const timing = String(d.get('timing') || '').trim();
       const partnerDetails = !partnershipFields?.hidden
-        ? `${territory ? `Target UK territory/branch: ${territory}\n` : ''}Main priority: ${priorityFocus || 'Not specified'}\nTarget timing: ${timing || 'Not specified'}\n\n`
+        ? `${territory ? `Target UK territory or division: ${territory}\n` : ''}Main priority: ${priorityFocus || 'Not specified'}\nTarget timing: ${timing || 'Not specified'}\n\n`
         : '';
       return {
         subject: `Website enquiry — ${interest}`,
@@ -747,7 +747,7 @@ if (sectorChecker) {
   const lockCta = sectorChecker.querySelector('#sc-lock-cta');
 
   const updateSectorChecker = (focusResult = false) => {
-    const rawSector = sectorSel?.value || 'Electrical Wholesale';
+    const rawSector = sectorSel?.value || 'Engineering & Commercial Services';
     const isOther = rawSector === 'Other UK Sector';
     if (otherWrap) otherWrap.hidden = !isOther;
     const chosenSector = isOther ? ((otherInp?.value || '').trim() || 'Other UK Sector') : rawSector;
@@ -783,3 +783,53 @@ if (sectorChecker) {
   checkBtn?.addEventListener('click', () => updateSectorChecker(true));
   updateSectorChecker(false);
 }
+
+// Homepage Three-Tab Service Switcher ([data-home-services-tabs])
+document.querySelectorAll('[data-home-services-tabs]').forEach(container => {
+  const tabs = [...container.querySelectorAll('[role="tab"]')];
+  const panels = [...container.querySelectorAll('[role="tabpanel"]')];
+  if (!tabs.length || !panels.length) return;
+
+  function activateTab(tab, moveFocus = true) {
+    const targetId = tab.getAttribute('aria-controls');
+    tabs.forEach(t => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+      t.classList.toggle('active', selected);
+    });
+    panels.forEach(p => {
+      p.hidden = p.id !== targetId;
+    });
+    if (moveFocus) tab.focus();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateTab(tab, false));
+    tab.addEventListener('keydown', e => {
+      let nextIndex = null;
+      if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIndex = 0;
+      else if (e.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex !== null) {
+        e.preventDefault();
+        activateTab(tabs[nextIndex], true);
+      }
+    });
+  });
+});
+
+// Close Services navigation dropdown on Escape or outside click
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('header .service-menu[open]').forEach(menu => {
+    menu.removeAttribute('open');
+    menu.querySelector('summary')?.focus();
+  });
+});
+document.addEventListener('click', e => {
+  document.querySelectorAll('header .service-menu[open]').forEach(menu => {
+    if (!menu.contains(e.target)) menu.removeAttribute('open');
+  });
+});

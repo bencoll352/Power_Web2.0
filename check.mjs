@@ -45,6 +45,16 @@ for (const page of pages) {
       failures.push(page + ': missing anchor ' + href);
     }
   }
+  if (/branch|wholesale/i.test(html)) {
+    failures.push(page + ': contains banned terminology (branch/wholesale)');
+  }
+}
+
+for (const jsFile of ['app.js', 'dashboard-preview.js', 'assets/js/concierge-chat.js']) {
+  const jsText = fs.readFileSync(path.join('dist', jsFile), 'utf8');
+  if (/branch|wholesale/i.test(jsText)) {
+    failures.push(jsFile + ': contains banned terminology (branch/wholesale)');
+  }
 }
 
 const platformsHub = fs.readFileSync('dist/platforms.html', 'utf8');

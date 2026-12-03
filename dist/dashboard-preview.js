@@ -273,7 +273,7 @@ document.querySelectorAll('[data-regional-demo]').forEach(panel => {
   const ownerDisplay = panel.querySelector('[data-regional-owner-display]');
 
   const stageMeta = [
-    ['Step 1 of 3 · Source-led prospect check (Sample data)', '1 / 3 · Prospect verification', 'Step 1 active: inspect Google Maps and Companies House evidence for Northfield Wholesale.'],
+    ['Step 1 of 3 · Source-led prospect check (Sample data)', '1 / 3 · Prospect verification', 'Step 1 active: inspect Google Maps and Companies House evidence for Northfield Industrial Services.'],
     ['Step 2 of 3 · Meeting preparation & recap (Sample data)', '2 / 3 · Meeting recap review', 'Step 2 active: review call transcript summary and confirm follow-up ownership.'],
     ['Step 3 of 3 · Approved milestone to billing draft (Sample data)', '3 / 3 · Billing draft ready', 'Step 3 active: client approved milestone; ready to lock internal billing draft and export CSV or Power CRM JSON.'],
     ['Completed · Internal billing draft #BD-SAMPLE-2500 created', 'Completed (sample only)', 'Walkthrough complete: internal billing draft #BD-SAMPLE-2500 and reviewed JSON handoff prepared in local sample state.']

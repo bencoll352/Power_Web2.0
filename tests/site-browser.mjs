@@ -27,8 +27,8 @@ try {
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
         throw Error('Page overflow ' + route + ' @ ' + width);
       }
-      if ((await page.locator('#navigation .service-menu').count()) !== 2) {
-        throw Error('Expected 2 header dropdown menus ' + route);
+      if ((await page.locator('#navigation .service-menu.services-menu').count()) !== 1) {
+        throw Error('Expected 1 consolidated Services dropdown menu ' + route);
       }
       if (await page.locator('footer .service-menu,.breadcrumb .service-menu').count()) {
         throw Error('Menu outside header ' + route);
@@ -37,11 +37,12 @@ try {
       if (/â€™|â†|Â©|Â£/.test(bodyText)) {
         throw Error('Broken punctuation ' + route);
       }
-      if (route === 'about.html') {
-        const faqText = await page.locator('#about-faq').innerText();
-        if (/\bbranch(es)?\b/i.test(faqText)) {
-          throw Error('Unexpected "branch" copy in About FAQ');
-        }
+      if (/branch|wholesale/i.test(bodyText)) {
+        throw Error(`Removed terminology ("branch"/"wholesale") found in rendered text on ${route} @ ${width}`);
+      }
+      const altsAndTitles = await page.evaluate(() => [...document.querySelectorAll('img[alt], [title]')].map(el => (el.getAttribute('alt') || '') + ' ' + (el.getAttribute('title') || '')).join(' '));
+      if (/branch|wholesale/i.test(altsAndTitles)) {
+        throw Error(`Removed terminology found in alt/title on ${route}`);
       }
       const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(n => n.id));
       if (new Set(ids).size !== ids.length) throw Error('Duplicate IDs ' + route);
@@ -75,63 +76,99 @@ try {
     if(!detailResponse.ok() || !detailResponse.headers()['content-type'].includes('image/webp')) throw Error('Broken workflow detail image on '+prod);
   }
 
-  // 3. Verify repositioned homepage (regional growth hero, 5-step sequence, replaced images, 7 services, Why partner with us)
+  // 3. Verify simplified homepage (headline, How we work with you, 3 service tabs showing 1 group at a time, keyboard nav, closing CTA)
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(origin + '/');
   const h1Text = await page.locator('h1').first().innerText();
-  if (!h1Text.includes('Build the team to win more of the right work in your region.')) {
+  if (!h1Text.includes('Build the team to win more of the right work.')) {
     throw Error('Unexpected homepage H1: ' + h1Text);
-  }
-  if ((await page.locator('.hero-screenshot-panel').count()) !== 0) {
-    throw Error('Hero should not contain right-side screenshot panel');
-  }
-  if (!(await page.locator('.strategic-hero-box').first().isVisible())) {
-    throw Error('Written exclusivity snippet box not visible on homepage');
   }
   if (!(await page.locator('a:has-text("Discuss your growth plans")').first().isVisible())) {
     throw Error('Discuss your growth plans CTA not visible on homepage');
   }
-  if (!(await page.locator('a:has-text("See how a partnership works")').first().isVisible())) {
-    throw Error('See how a partnership works CTA not visible on homepage');
+  if (!(await page.locator('a:has-text("See how we partner")').first().isVisible())) {
+    throw Error('See how we partner link not visible on homepage');
   }
   if (!(await page.locator('a[href="/partnerships"]').first().isVisible())) {
     throw Error('Top-level Growth Partnerships nav link not visible on homepage');
   }
   if (!(await page.locator('main a[href="/contact?path=candidate#candidate-path"]').first().isVisible())) {
-    throw Error('Confidential Candidate Register link not visible on homepage');
+    throw Error('Confidential candidate enquiry link not visible on homepage');
   }
-  for (const sec of [
-    '#regional-growth-sequence',
-    '#headhunting-overview',
-    '#coaching-overview',
-    '#what-you-can-do',
-    '#strategic-difference',
-    '#why-partner',
-    '#one-company-per-sector'
-  ]) {
-    if ((await page.locator(sec).count()) !== 1) {
-      throw Error('Missing homepage section: ' + sec);
+  const howWeWorkText = await page.locator('#how-we-work').innerText();
+  if (!howWeWorkText.includes('We connect specialist recruitment, commercial coaching and practical systems around the same business goal.') ||
+      !howWeWorkText.includes('Agree the growth priority') ||
+      !howWeWorkText.includes('Choose the support that fits') ||
+      !howWeWorkText.includes('Review progress together')) {
+    throw Error('How we work with you section content mismatch');
+  }
+  if ((await page.locator('#home-cta').count()) !== 1) {
+    throw Error('Missing closing enquiry CTA #home-cta on homepage');
+  }
+
+  // Verify 3 service tabs on homepage show 1 group at a time, keyboard Arrow/Home/End works, and Learn more links work
+  const exploreSec = page.locator('#explore-services');
+  if ((await exploreSec.locator('[role="tab"]').count()) !== 3) {
+    throw Error('Expected exactly 3 service category tabs in #explore-services');
+  }
+  const checkOneVisibleTabPanel = async expectedId => {
+    const visibleIds = await exploreSec.locator('[role="tabpanel"]').evaluateAll(els => els.filter(el => !el.hidden).map(el => el.id));
+    if (visibleIds.length !== 1 || visibleIds[0] !== expectedId) {
+      throw Error(`Expected only ${expectedId} visible, got ${JSON.stringify(visibleIds)}`);
+    }
+  };
+  await checkOneVisibleTabPanel('home-panel-recruitment');
+  if ((await page.locator('#home-panel-recruitment .cards > article').count()) !== 3) {
+    throw Error('Expected 3 cards under Recruitment & Headhunting tab');
+  }
+  await page.locator('#home-tab-recruitment').focus();
+  await page.keyboard.press('ArrowRight');
+  await checkOneVisibleTabPanel('home-panel-coaching');
+  if (!(await page.locator('#home-tab-coaching').evaluate(el => document.activeElement === el && el.getAttribute('aria-selected') === 'true'))) {
+    throw Error('Keyboard ArrowRight did not move focus & aria-selected to Coaching tab');
+  }
+  if ((await page.locator('#home-panel-coaching .cards > article').count()) !== 6) {
+    throw Error('Expected 6 programme cards under Coaching & Performance tab');
+  }
+  await page.keyboard.press('ArrowRight');
+  await checkOneVisibleTabPanel('home-panel-systems');
+  if ((await page.locator('#home-panel-systems .cards > article').count()) !== 7) {
+    throw Error('Expected 7 system cards under AI & Business Systems tab');
+  }
+  await page.keyboard.press('Home');
+  await checkOneVisibleTabPanel('home-panel-recruitment');
+
+  // Verify every card link in all 3 tabs reaches its detail page & fragment cleanly
+  const learnMoreLinks = await exploreSec.locator('[role="tabpanel"] a.text-link').evaluateAll(els => els.map(a => ({ href: a.getAttribute('href'), aria: a.getAttribute('aria-label') })));
+  if (learnMoreLinks.length !== 16) {
+    throw Error(`Expected 16 total service offerings across 3 tabs, got ${learnMoreLinks.length}`);
+  }
+  for (const item of learnMoreLinks) {
+    if (!item.aria || !item.aria.startsWith('Learn more about ')) {
+      throw Error('Missing descriptive aria-label on Learn more link: ' + JSON.stringify(item));
+    }
+    const [pPath, frag] = item.href.split('#');
+    await page.goto(origin + pPath);
+    if (frag && (await page.locator(`#${frag}`).count()) !== 1) {
+      throw Error(`Target fragment #${frag} missing on ${pPath}`);
     }
   }
-  for (const assetName of [
-    'headhunting-selection.webp',
-    'team-growth-crane.webp',
-    'commercial-systems-meeting.webp',
-    'strategic-difference-handshake.webp'
+
+  // Verify all 5 editorial assets load properly across key pages
+  for (const [pagePath, assetName] of [
+    ['/talent', 'headhunting-selection.webp'],
+    ['/talent', 'strategic-difference-handshake.webp'],
+    ['/coaching', 'team-growth-crane.webp'],
+    ['/platforms', 'commercial-systems-meeting.webp'],
+    ['/about', 'human-judgement-selection.webp']
   ]) {
+    await page.goto(origin + pagePath);
     const img = page.locator(`img[src="assets/${assetName}"]`).first();
     await img.scrollIntoViewIfNeeded();
     await img.evaluate(el => el.decode());
     if (!(await img.evaluate(el => el.naturalWidth > 0))) {
-      throw Error('Homepage image failed to load: ' + assetName);
+      throw Error(`Image failed to load on ${pagePath}: ${assetName}`);
     }
-  }
-  await page.goto(origin + '/about');
-  const aboutImg = page.locator('img[src="assets/human-judgement-selection.webp"]').first();
-  await aboutImg.scrollIntoViewIfNeeded();
-  await aboutImg.evaluate(el => el.decode());
-  if (!(await aboutImg.evaluate(el => el.naturalWidth > 0))) {
-    throw Error('About human judgement image failed to load');
   }
   await page.goto(origin + '/');
 
@@ -241,30 +278,27 @@ try {
     }
   }
 
-  // Verify updated key sections across service, partnership, guide & recruitment pages
+  // Verify streamlined detail page sections & redirects
   for (const [routePath, requiredIds] of [
     ['/platforms', ['#from-search-to-billing', '#evidence-to-action']],
     ['/partnerships', ['#five-steps', '#ways-to-start']],
-    ['/crm', ['#live-power-crm-briefing', '#meeting-prep', '#client-shortlist-decisions']],
-    ['/sales-intelligence', ['#lead-discovery', '#opportunity-radar']],
-    ['/business-delivery', ['#billing-drafts', '#live-power-crm-briefing']],
-    ['/automation', ['#live-power-crm-briefing']],
-    ['/ai-team', ['#shortlist-evidence']],
+    ['/crm', ['#live-power-crm-briefing', '#meeting-prep', '#workspaces', '#client-shortlist-decisions', '#representative-example']],
+    ['/communications', ['#representative-example']],
+    ['/sales-intelligence', ['#lead-discovery', '#opportunity-radar', '#representative-example']],
+    ['/business-delivery', ['#billing-drafts', '#live-power-crm-briefing', '#representative-example']],
+    ['/automation', ['#live-power-crm-briefing', '#representative-example']],
+    ['/ai-team', ['#shortlist-evidence', '#representative-example']],
+    ['/marketing-social-media', ['#representative-example']],
     ['/information', ['#regional-growth-guide', '#quote-followup-checklist', '#handover-guide']],
-    ['/talent', ['#recruitment-deliverables', '#what-success-looks-like']],
-    ['/about', ['#why-partner']]
+    ['/talent', ['#retained-search', '#specialist-recruitment', '#multi-hire-partnerships', '#recruitment-deliverables']],
+    ['/coaching', ['#sales-performance-sprint', '#operational-performance-accelerator', '#leadership-accelerator', '#ai-adoption-sprint', '#intelligence-led-growth', '#hiring-manager-academy']],
+    ['/about', ['#one-company-per-sector', '#about-faq']]
   ]) {
     await page.goto(origin + routePath);
     for (const sel of requiredIds) {
       if ((await page.locator(sel).count()) !== 1) {
         throw Error(`Missing ${sel} on ${routePath}`);
       }
-    }
-  }
-  for (const prod of productPages) {
-    await page.goto(origin + '/' + prod);
-    if ((await page.locator('.bwr-section').count()) !== 1 || (await page.locator('#growth-plan-fit').count()) !== 1) {
-      throw Error('Missing Before->Workflow->Result or growth plan fit section on ' + prod);
     }
   }
   for (const [legacy, dest] of [['/intelligence.html', '/platforms'], ['/academy', '/coaching'], ['/demo', '/dashboard']]) {
@@ -302,11 +336,9 @@ try {
   if (!(await page.locator('#panel-crm').isVisible())) throw Error('Keyboard tabs');
   await page.keyboard.press('End');
   if (!(await page.locator('#panel-marketing').isVisible())) throw Error('Keyboard End');
-  await page.locator('.recruitment-menu summary').click();
-  if (!(await page.locator('.recruitment-menu .service-menu-panel').isVisible())) throw Error('Recruitment dropdown');
-  if ((await page.locator('.recruitment-menu .service-menu-panel a[href="/partnerships"]').count()) !== 1) throw Error('Partnerships missing under Recruitment dropdown');
-  await page.locator('.ai-services-menu summary').click();
-  if (!(await page.locator('.ai-services-menu .service-menu-panel').isVisible())) throw Error('Services dropdown');
+  await page.locator('.services-menu summary').click();
+  if (!(await page.locator('.services-menu .service-menu-panel').isVisible())) throw Error('Consolidated Services dropdown');
+  if ((await page.locator('.services-menu .service-menu-group').count()) !== 3) throw Error('Expected 3 groups in Services dropdown');
   await page.keyboard.press('Escape');
 
   // 6. Enquiry flow verification (Client Commercial Brief, Candidate Enquiry, Territory Review)
@@ -425,61 +457,48 @@ try {
     throw Error('Direct territory submission did not show receiver reference');
   }
 
-  // 7. Mobile menu & service navigation
+  // 7. Mobile menu & service navigation + mobile homepage tabs
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + '/');
+  await page.locator('#home-tab-coaching').click();
+  if ((await page.locator('#home-panel-coaching').isHidden()) || !(await page.locator('#home-panel-recruitment').isHidden())) {
+    throw Error('Mobile homepage tab switching failed');
+  }
   await page.locator('.menu-toggle').click();
   if (!(await page.locator('#navigation').isVisible())) throw Error('Mobile menu');
-  await page.locator('.ai-services-menu summary').click();
-  await page.locator('.ai-services-menu .service-menu-panel a[href="/crm"]').click();
+  await page.locator('.services-menu summary').click();
+  await page.locator('.services-menu .service-menu-panel a[href="/crm"]').click();
   if (!page.url().endsWith('/crm')) throw Error('Mobile service navigation');
 
   if (errors.length) throw Error(errors.join('\n'));
   console.log(
-    `PASS: ${checked} responsive page checks; 7 responsive product captures; 4 guided scenarios (complete/feedback/reset/CTA); 7 demo tabs; client/candidate/territory enquiry checks; keyboard & mobile menu. No browser errors.`
+    `PASS: ${checked} responsive page checks; 7 responsive product captures; 3 homepage tabs (16 offerings/links + keyboard); 5 guided scenarios; 7 demo tabs; client/candidate/territory enquiry checks; mobile menu. No browser errors.`
   );
 
   if (process.env.SCREENSHOT_DIR) {
     fs.mkdirSync(process.env.SCREENSHOT_DIR, { recursive: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(origin + '/', { waitUntil: 'networkidle' });
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/index_html-1440.png' });
-    await page.locator('#headhunting-overview').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/index-headhunting.png' });
-    await page.locator('#coaching-overview').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/index-coaching.png' });
-    await page.locator('#strategic-difference').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/index-difference.png' });
-    await page.locator('#what-you-can-do').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/index-seven-services.png' });
-    await page.locator('#one-company-per-sector').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/index-unstoppable.png' });
-    await page.goto(origin + '/platforms.html');
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/platforms-hub.png' });
-    await page.goto(origin + '/sales-intelligence.html');
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/sales-intelligence-final.png' });
-    await page.goto(origin + '/contact.html');
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/contact-final.png' });
-    await page.goto(origin + '/dashboard.html');
-    await page.locator('[data-workspace]').screenshot({ path: process.env.SCREENSHOT_DIR + '/dashboard-final.png' });
-    await page.goto(origin + '/crm.html');
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/crm-final.png' });
-    await page.goto(origin + '/information.html');
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/information-final.png' });
-    await page.goto(origin + '/about.html');
-    if ((await page.locator('#about-faq').count()) !== 1) {
-      throw Error('Missing #about-faq section on about.html');
-    }
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/about-final.png' });
-    await page.locator('#about-faq').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/about-faq.png' });
-    await page.locator('#one-company-per-sector').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/about-unstoppable.png' });
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/home-1440.png' });
+    await page.locator('#how-we-work').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/home-how-we-work.png' });
+    await page.locator('#explore-services').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/home-tabs-1.png' });
+    await page.locator('#home-tab-coaching').click();
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/home-tabs-2.png' });
+    await page.locator('#home-tab-systems').click();
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/home-tabs-3.png' });
+    await page.goto(origin + '/partnerships');
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/partnerships-1440.png' });
+    await page.goto(origin + '/platforms');
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/platforms-1440.png' });
+    await page.goto(origin + '/crm');
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/crm-1440.png' });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(origin + '/');
-    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/index_html-390.png' });
-    await page.goto(origin + '/dashboard.html');
-    await page.locator('[data-workspace]').screenshot({ path: process.env.SCREENSHOT_DIR + '/dashboard-mobile.png' });
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/home-390.png' });
+    await page.locator('#explore-services').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: process.env.SCREENSHOT_DIR + '/home-tabs-390.png' });
   }
 } finally {
   await browser.close();

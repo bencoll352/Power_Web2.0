@@ -360,6 +360,12 @@ footer{background:#121614!important;padding-bottom:76px}
 .crm-split-grid.grid-3col{grid-template-columns:repeat(3,minmax(0,1fr))}
 .header .nav-wrap{gap:18px}
 .header nav{gap:16px;font-size:12.5px}
+.service-menu-groups{width:780px!important;max-width:calc(100vw - 36px)!important;right:-140px!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:18px!important;z-index:40}
+.service-menu-group{display:flex;flex-direction:column;gap:2px}
+.service-menu-group-label{display:block;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#8d711f;padding:4px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.service-menu-groups a{padding:7px 10px!important;font-size:12px!important;line-height:1.35}
+.service-menu-groups img{width:24px!important;height:24px!important;padding:4px!important}
+[data-home-services-tabs] [role="tab"]:focus-visible,.service-menu summary:focus-visible{outline:2px solid var(--gold)!important;outline-offset:2px}
 
 /* ---------- Responsive ---------- */
 @media(max-width:1280px){
@@ -391,11 +397,13 @@ footer{background:#121614!important;padding-bottom:76px}
 }
 @media(max-width:960px){
   .menu-toggle{display:flex!important;align-items:center;gap:12px;background:transparent;border:1px solid rgba(246,245,240,.28);color:#fff;padding:8px 14px;border-radius:var(--radius-md);font-size:13px}
-  .header nav{display:none!important;position:absolute;top:100%;left:0;right:0;background:#121614;padding:18px 20px;flex-direction:column;align-items:stretch;gap:4px;border-bottom:1px solid var(--line-dark);z-index:30}
+  .header nav{display:none!important;position:absolute;top:100%;left:0;right:0;background:#121614;padding:18px 20px;flex-direction:column;align-items:stretch;gap:4px;border-bottom:1px solid var(--line-dark);z-index:30;max-height:calc(100vh - 76px);overflow-y:auto;overscroll-behavior:contain}
   .header nav.open{display:flex!important}
-  .header nav a,.header .service-menu>summary{padding:11px 12px;font-size:14px!important}
+  .header nav a,.header .service-menu>summary{padding:9px 12px;font-size:14px!important}
   .header nav .nav-contact{margin-top:8px;justify-content:center}
   .service-menu-panel{position:static!important;width:100%!important;box-shadow:none!important;margin:6px 0!important;background:#1b211e!important;color:#fff!important;border-color:var(--line-dark)!important}
+  .service-menu-groups{grid-template-columns:1fr!important;min-width:0!important;gap:10px;padding:12px!important}
+  .service-menu-group-label{color:var(--gold)!important;border-color:var(--line-dark)!important}
   .service-menu-panel a{color:#f6f5f0!important}
   .service-menu-panel a:hover{background:rgba(255,255,255,.08)!important}
 }
