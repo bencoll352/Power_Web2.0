@@ -37,8 +37,11 @@ try {
       if (/â€™|â†|Â©|Â£/.test(bodyText)) {
         throw Error('Broken punctuation ' + route);
       }
-      if (/\bbranch(es)?\b/i.test(bodyText)) {
-        throw Error('Unexpected "branch" copy on ' + route);
+      if (route === 'about.html') {
+        const faqText = await page.locator('#about-faq').innerText();
+        if (/\bbranch(es)?\b/i.test(faqText)) {
+          throw Error('Unexpected "branch" copy in About FAQ');
+        }
       }
       const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(n => n.id));
       if (new Set(ids).size !== ids.length) throw Error('Duplicate IDs ' + route);
@@ -72,53 +75,65 @@ try {
     if(!detailResponse.ok() || !detailResponse.headers()['content-type'].includes('image/webp')) throw Error('Broken workflow detail image on '+prod);
   }
 
-  // 3. Verify homepage follows Power-Up Talent live flow (snippet, What We Do, Strategic Pillars, brief 7 services, Why Us, no right hero screenshot box)
+  // 3. Verify repositioned homepage (regional growth hero, 5-step sequence, replaced images, 7 services, Why partner with us)
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(origin + '/');
   const h1Text = await page.locator('h1').first().innerText();
-  if (!h1Text.includes('Elite Headhunters.')) {
+  if (!h1Text.includes('Build the team to win more of the right work in your region.')) {
     throw Error('Unexpected homepage H1: ' + h1Text);
   }
   if ((await page.locator('.hero-screenshot-panel').count()) !== 0) {
     throw Error('Hero should not contain right-side screenshot panel');
   }
   if (!(await page.locator('.strategic-hero-box').first().isVisible())) {
-    throw Error('Strategic Sector Difference snippet box not visible on homepage');
+    throw Error('Written exclusivity snippet box not visible on homepage');
   }
-  if (!(await page.locator('a:has-text("Hire Top Talent")').first().isVisible())) {
-    throw Error('Hire Top Talent CTA not visible on homepage');
+  if (!(await page.locator('a:has-text("Discuss your growth plans")').first().isVisible())) {
+    throw Error('Discuss your growth plans CTA not visible on homepage');
   }
-  if (!(await page.locator('a:has-text("Explore AI Business Services")').first().isVisible())) {
-    throw Error('Explore AI Business Services CTA not visible on homepage hero');
+  if (!(await page.locator('a:has-text("See how a partnership works")').first().isVisible())) {
+    throw Error('See how a partnership works CTA not visible on homepage');
+  }
+  if (!(await page.locator('a[href="/partnerships"]').first().isVisible())) {
+    throw Error('Top-level Growth Partnerships nav link not visible on homepage');
   }
   if (!(await page.locator('main a[href="/contact?path=candidate#candidate-path"]').first().isVisible())) {
     throw Error('Confidential Candidate Register link not visible on homepage');
   }
   for (const sec of [
+    '#regional-growth-sequence',
     '#headhunting-overview',
     '#coaching-overview',
     '#what-you-can-do',
     '#strategic-difference',
+    '#why-partner',
     '#one-company-per-sector'
   ]) {
     if ((await page.locator(sec).count()) !== 1) {
       throw Error('Missing homepage section: ' + sec);
     }
   }
-  if ((await page.locator('.hero-foot').count()) !== 0) {
-    throw Error('Hero foot link strip should be removed from homepage');
+  for (const assetName of [
+    'headhunting-selection.webp',
+    'team-growth-crane.webp',
+    'commercial-systems-meeting.webp',
+    'strategic-difference-handshake.webp'
+  ]) {
+    const img = page.locator(`img[src="assets/${assetName}"]`).first();
+    await img.scrollIntoViewIfNeeded();
+    await img.evaluate(el => el.decode());
+    if (!(await img.evaluate(el => el.naturalWidth > 0))) {
+      throw Error('Homepage image failed to load: ' + assetName);
+    }
   }
-  if ((await page.locator('#what-we-do').count()) !== 0) {
-    throw Error('Redundant #what-we-do section should be removed from homepage');
+  await page.goto(origin + '/about');
+  const aboutImg = page.locator('img[src="assets/human-judgement-selection.webp"]').first();
+  await aboutImg.scrollIntoViewIfNeeded();
+  await aboutImg.evaluate(el => el.decode());
+  if (!(await aboutImg.evaluate(el => el.naturalWidth > 0))) {
+    throw Error('About human judgement image failed to load');
   }
-  if ((await page.locator('#strategic-pillars').count()) !== 0) {
-    throw Error('Strategic pillars duplicate section should be removed from homepage');
-  }
-  if ((await page.locator('#home-faq').count()) !== 0) {
-    throw Error('FAQ section should be removed from homepage');
-  }
-  if ((await page.locator('#what-you-can-do .service-directory-cta').count()) !== 0) {
-    throw Error('Staff-led handover CTA card should be removed from homepage');
-  }
+  await page.goto(origin + '/');
 
   // Verify Commercial Concierge Chatbot opens, runs Path 1, and routes to contact.html
   await page.locator('[data-pu-concierge="launcher"]').click();
@@ -140,26 +155,34 @@ try {
     throw Error('Concierge chatbot did not close on Escape');
   }
 
-  // 4. Verify guided product demos (complete, live feedback, reset, and Contact preselection)
+  // 4. Verify 5-scenario guided product demo & updated product sections
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(origin + '/platforms');
   if ((await page.locator('.service-directory-card .hub-card-dl').count()) !== 7) {
-    throw Error('Expected 7 four-part service cards on /platforms');
+    throw Error('Expected 7 structured service cards on /platforms');
   }
   const guidedHeading = await page.locator('#guided-demo-heading').innerText();
-  if (!guidedHeading.includes('Try four workflows') || !guidedHeading.includes('with sample data')) {
+  if (!guidedHeading.includes('Try five workflows') || !guidedHeading.includes('with sample data')) {
     throw Error('Guided demo heading mismatch: ' + guidedHeading);
   }
-  const handoverOrder = await page.locator('#won-deal-handover ol li').allInnerTexts();
-  if (
-    handoverOrder.length !== 3 ||
-    !handoverOrder[0].includes('Sales Intelligence') ||
-    !handoverOrder[1].includes('Automation Studio') ||
-    !handoverOrder[2].includes('Business Delivery')
-  ) {
-    throw Error('Won deal handover steps order mismatch on /platforms');
+  const routeSteps = await page.locator('#from-search-to-billing ol li').allInnerTexts();
+  if (routeSteps.length !== 5 || !routeSteps[0].includes('SALES & INTELLIGENCE') || !routeSteps[4].includes('BUSINESS DELIVERY')) {
+    throw Error('5-step search-to-billing route mismatch on /platforms');
   }
   const guided = page.locator('[data-guided-demo]');
+  const regionalPanel = guided.locator('[data-scenario-panel="regional"]');
+  if (!(await regionalPanel.isVisible())) throw Error('Regional growth walkthrough should open by default');
+  await regionalPanel.locator('[data-regional-next]').first().press('Enter');
+  await regionalPanel.locator('[data-regional-owner]').selectOption('Tom Vance (Delivery Lead · Due Monday)');
+  await regionalPanel.locator('[data-regional-next]:visible').click();
+  await regionalPanel.locator('[data-regional-next]:visible').click();
+  if (!(await regionalPanel.getByRole('heading', { name: /BD-SAMPLE-2500/ }).isVisible())) {
+    throw Error('Regional growth walkthrough did not reach internal billing draft state');
+  }
+  await regionalPanel.locator('[data-regional-reset]').click();
+  if (!(await regionalPanel.locator('[data-regional-step]').first().isVisible())) {
+    throw Error('Regional growth walkthrough reset did not restore step 1');
+  }
   const scenarios = [
     ['enquiry', 'AI services: Communications'],
     ['quote', 'AI services: Sales & Intelligence'],
@@ -218,40 +241,31 @@ try {
     }
   }
 
-  // Verify Live in Power CRM briefings, Evidence-to-Action walkthrough, Opportunity Radar, Before->Workflow->Result, Information Hub, Talent deliverables & 301 redirects
-  await page.goto(origin + '/platforms');
-  if ((await page.locator('#evidence-to-action').count()) !== 1) {
-    throw Error('Missing #evidence-to-action walkthrough on /platforms');
-  }
-  await page.goto(origin + '/sales-intelligence');
-  if ((await page.locator('#opportunity-radar').count()) !== 1) {
-    throw Error('Missing #opportunity-radar section on /sales-intelligence');
-  }
-  for (const liveRoute of ['/crm', '/business-delivery', '/automation']) {
-    await page.goto(origin + liveRoute);
-    const liveText = await page.locator('#live-power-crm-briefing').innerText();
-    if (!liveText.includes('Live in Power CRM')) {
-      throw Error('Missing Live in Power CRM briefing callout on ' + liveRoute);
+  // Verify updated key sections across service, partnership, guide & recruitment pages
+  for (const [routePath, requiredIds] of [
+    ['/platforms', ['#from-search-to-billing', '#evidence-to-action']],
+    ['/partnerships', ['#five-steps', '#ways-to-start']],
+    ['/crm', ['#live-power-crm-briefing', '#meeting-prep', '#client-shortlist-decisions']],
+    ['/sales-intelligence', ['#lead-discovery', '#opportunity-radar']],
+    ['/business-delivery', ['#billing-drafts', '#live-power-crm-briefing']],
+    ['/automation', ['#live-power-crm-briefing']],
+    ['/ai-team', ['#shortlist-evidence']],
+    ['/information', ['#regional-growth-guide', '#quote-followup-checklist', '#handover-guide']],
+    ['/talent', ['#recruitment-deliverables', '#what-success-looks-like']],
+    ['/about', ['#why-partner']]
+  ]) {
+    await page.goto(origin + routePath);
+    for (const sel of requiredIds) {
+      if ((await page.locator(sel).count()) !== 1) {
+        throw Error(`Missing ${sel} on ${routePath}`);
+      }
     }
   }
   for (const prod of productPages) {
     await page.goto(origin + '/' + prod);
-    if ((await page.locator('.bwr-section').count()) !== 1) {
-      throw Error('Missing Before -> Workflow -> Result section on ' + prod);
+    if ((await page.locator('.bwr-section').count()) !== 1 || (await page.locator('#growth-plan-fit').count()) !== 1) {
+      throw Error('Missing Before->Workflow->Result or growth plan fit section on ' + prod);
     }
-  }
-  await page.goto(origin + '/automation');
-  const briefingText = await page.locator('#live-power-crm-briefing').innerText();
-  if (!briefingText.includes('Live in Power CRM') || !briefingText.includes('Outreach Centre')) {
-    throw Error('Missing Live in Power CRM Automation briefing on /automation');
-  }
-  await page.goto(origin + '/information');
-  if ((await page.locator('#quote-followup-checklist').count()) !== 1 || (await page.locator('#handover-guide').count()) !== 1) {
-    throw Error('Missing practical resources on /information');
-  }
-  await page.goto(origin + '/talent');
-  if ((await page.locator('#recruitment-deliverables').count()) !== 1) {
-    throw Error('Missing example deliverables on /talent');
   }
   for (const [legacy, dest] of [['/intelligence.html', '/platforms'], ['/academy', '/coaching'], ['/demo', '/dashboard']]) {
     const r = await page.request.get(origin + legacy, { maxRedirects: 0 });
@@ -326,6 +340,10 @@ try {
   }
   if (!(await page.locator('#interest-fallback-note').isVisible())) {
     throw Error('Fallback notice not shown for unknown interest');
+  }
+  await page.goto(origin + '/contact?interest=Regional%20growth%20partnership');
+  if ((await page.locator('select[name="interest"]').inputValue()) !== 'Regional growth partnership' || !(await page.locator('[data-partnership-fields]').isVisible())) {
+    throw Error('Regional growth partnership fields did not show when selected');
   }
 
   await page.locator('#enquiry-form input[name="name"]').fill('Synthetic Tester');

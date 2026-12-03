@@ -260,3 +260,50 @@ document.querySelectorAll('[data-invoice-demo]').forEach(panel => {
     showStep(0);
   });
 });
+
+// Regional growth connected walkthrough (prospect -> meeting recap -> milestone billing draft)
+document.querySelectorAll('[data-regional-demo]').forEach(panel => {
+  const steps = [...panel.querySelectorAll('[data-regional-step]')];
+  const reset = panel.querySelector('[data-regional-reset]');
+  const badge = panel.querySelector('[data-regional-badge]');
+  const counter = panel.querySelector('[data-regional-counter]');
+  const status = panel.querySelector('[data-regional-status]');
+  const card = panel.querySelector('[data-regional-card]');
+  const ownerSelect = panel.querySelector('[data-regional-owner]');
+  const ownerDisplay = panel.querySelector('[data-regional-owner-display]');
+
+  const stageMeta = [
+    ['Step 1 of 3 · Source-led prospect check (Sample data)', '1 / 3 · Prospect verification', 'Step 1 active: inspect Google Maps and Companies House evidence for Northfield Wholesale.'],
+    ['Step 2 of 3 · Meeting preparation & recap (Sample data)', '2 / 3 · Meeting recap review', 'Step 2 active: review call transcript summary and confirm follow-up ownership.'],
+    ['Step 3 of 3 · Approved milestone to billing draft (Sample data)', '3 / 3 · Billing draft ready', 'Step 3 active: client approved milestone; ready to lock internal billing draft and export CSV or Power CRM JSON.'],
+    ['Completed · Internal billing draft #BD-SAMPLE-2500 created', 'Completed (sample only)', 'Walkthrough complete: internal billing draft #BD-SAMPLE-2500 and reviewed JSON handoff prepared in local sample state.']
+  ];
+
+  function showStep(index, focus = true) {
+    steps.forEach((step, pos) => { step.hidden = pos !== index; });
+    if (reset) reset.hidden = index === 0;
+    if (badge) {
+      badge.textContent = stageMeta[index][0];
+      badge.className = index === steps.length - 1 ? 'scenario-step-badge completed' : 'scenario-step-badge';
+    }
+    if (counter) counter.textContent = stageMeta[index][1];
+    if (status) status.textContent = stageMeta[index][2];
+    if (card) card.classList.toggle('resolved', index === steps.length - 1);
+    if (focus) steps[index]?.focus();
+  }
+
+  steps.forEach((step, index) => {
+    step.querySelector('[data-regional-next]')?.addEventListener('click', () => {
+      if (ownerSelect && ownerDisplay && step.contains(ownerSelect)) {
+        ownerDisplay.textContent = ownerSelect.value;
+      }
+      showStep(index + 1, true);
+    });
+  });
+
+  reset?.addEventListener('click', () => {
+    if (ownerSelect) ownerSelect.selectedIndex = 0;
+    if (ownerDisplay && ownerSelect) ownerDisplay.textContent = ownerSelect.value;
+    showStep(0, true);
+  });
+});

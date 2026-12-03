@@ -270,8 +270,10 @@ const interestAliases = {
   hire: 'Critical hire',
   embedded: 'Embedded hiring',
   coaching: 'Coaching',
-  partnership: 'Growth partnership',
-  partnerships: 'Growth partnership',
+  partnership: 'Regional growth partnership',
+  partnerships: 'Regional growth partnership',
+  'regional-growth': 'Regional growth partnership',
+  'regional growth': 'Regional growth partnership',
   territory: 'Territory exclusivity audit',
   exclusivity: 'Territory exclusivity audit'
 };
@@ -475,9 +477,15 @@ if (form) {
   const interestSelect = form.elements.interest;
   const fallbackNote = document.querySelector('#interest-fallback-note');
   const intentBanner = document.querySelector('#selected-intent-banner');
+  const partnershipFields = document.querySelector('[data-partnership-fields]');
   const syncIntentBanner = () => {
     if (intentBanner && interestSelect) {
       intentBanner.textContent = `Selected enquiry topic: ${interestSelect.value}`;
+    }
+    if (partnershipFields && interestSelect) {
+      const val = interestSelect.value.toLowerCase();
+      const showPartnership = val.includes('partnership');
+      partnershipFields.hidden = !showPartnership;
     }
   };
 
@@ -522,12 +530,20 @@ if (form) {
     getEndpoint: cfg => cfg.commercialEndpoint,
     buildPayload: () => {
       const d = new FormData(form);
+      const territory = String(d.get('territory') || '').trim();
+      const priorityFocus = String(d.get('priority_focus') || '').trim();
+      const timing = String(d.get('timing') || '').trim();
+      const rawMessage = String(d.get('message') || '').trim();
+      const extraLines = [];
+      if (territory) extraLines.push(`Target UK territory/branch: ${territory}`);
+      if (priorityFocus && !partnershipFields?.hidden) extraLines.push(`Priority: ${priorityFocus}`);
+      if (timing && !partnershipFields?.hidden) extraLines.push(`Timing: ${timing}`);
       return {
         interest: String(d.get('interest') || '').trim(),
         name: String(d.get('name') || '').trim(),
         company: String(d.get('company') || '').trim(),
         email: String(d.get('email') || '').trim(),
-        message: String(d.get('message') || '').trim()
+        message: extraLines.length ? `${rawMessage}\n\n${extraLines.join('\n')}` : rawMessage
       };
     },
     buildDraft: () => {
@@ -537,6 +553,12 @@ if (form) {
       const company = String(d.get('company') || '').trim() || 'Not specified';
       const email = String(d.get('email') || '').trim();
       const message = String(d.get('message') || '').trim();
+      const territory = String(d.get('territory') || '').trim();
+      const priorityFocus = String(d.get('priority_focus') || '').trim();
+      const timing = String(d.get('timing') || '').trim();
+      const partnerDetails = !partnershipFields?.hidden
+        ? `${territory ? `Target UK territory/branch: ${territory}\n` : ''}Main priority: ${priorityFocus || 'Not specified'}\nTarget timing: ${timing || 'Not specified'}\n\n`
+        : '';
       return {
         subject: `Website enquiry — ${interest}`,
         body:
@@ -545,6 +567,7 @@ if (form) {
           `Name: ${name}\n` +
           `Business: ${company}\n` +
           `Email: ${email}\n\n` +
+          partnerDetails +
           `Summary of need:\n${message}\n\n` +
           `Kind regards,\n${name}`
       };
