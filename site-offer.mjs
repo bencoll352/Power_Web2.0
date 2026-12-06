@@ -16,10 +16,10 @@ export const aiGroups = [
     displayTitle: 'Business / Personal CRM & Power CRM Service Desk',
     bucket: 'manage-retain',
     bestFor: 'Managing directors, regional leaders, recruiters and account teams',
-    hubLine: 'Prepare for meetings, capture decisions and keep recruitment moving.',
-    hubProblem: 'Overdue cases, pre-meeting notes, post-call follow-ups and candidate updates sit in separate places, risking missed actions or mixed private contacts.',
-    hubWorkflow: 'Live in Power CRM: owner Service Desk briefing and mobile jobs pipeline. Tested locally · walkthrough available: scoped pre-meeting brief, reviewed meeting recaps (TXT/VTT/SRT import), client shortlist decisions, standalone Business CRM and strictly separate Personal CRM.',
-    hubGain: 'Owners jump straight from flagged cases to source records, teams leave meetings with reviewed next steps saved, and private relationships stay isolated.',
+    hubLine: 'Prepare for meetings, run headhunting mandates, practise sales calls and export leadership packs.',
+    hubProblem: 'Overdue cases, pre-meeting notes, candidate shortlists, coaching actions and placement onboarding sit in separate places — risking missed actions, data leaks or mixed private contacts.',
+    hubWorkflow: 'Live in Power CRM: owner Service Desk briefing, mobile recruitment pipeline, Commercial Specialists (Discovery Coach, Deal Review, Pipeline Analyst with optional server-validated Gemini), Commercial Coaching Practice, Headhunting mandates with confidentiality-redacted Shortlist PDFs & 30/60/90-day onboarding plans, Monday Morning Leadership Pack, and multi-device Firestore sync — plus standalone Business CRM and strictly separate Personal CRM.',
+    hubGain: 'Owners jump straight from flagged cases to source records, recruiters protect candidate confidentiality while exporting branded shortlists and onboarding plans, and leadership reviews one unified weekly pack.',
     whereItFits: 'In a regional growth partnership, CRM anchors Step 3 (improving how the team sells) and Step 4 (putting systems around account reviews, meeting follow-through and live hiring pipelines).',
     beforeWorkflowResult: {
       before: 'Overdue cases, pre-meeting context, call notes and candidate shortlist feedback sit across scattered spreadsheets and inboxes.',
@@ -486,10 +486,10 @@ export const aiGroups = [
     displayTitle: 'Human-Approved AI Team',
     bucket: 'deliver-scale',
     bestFor: 'Directors, hiring leads and commercial research managers',
-    hubLine: 'Review evidence, briefs and draft actions before using them.',
-    hubProblem: 'Candidates, accounts and follow-up drafts make claims without an easy way to verify exact source quotes or keep human sign-off attached.',
-    hubWorkflow: 'Shortlist evidence checks (compare Qualification, Experience and Project scale claims against exact quotes from supplied text), cited briefs from approved excerpts, human revisions and Personal AI Team draft review.',
-    hubGain: 'Every shortlist claim, brief and follow-up draft links back to an exact quote or source case, with human judgement making the final decision.',
+    hubLine: 'Prepare calls, review deals, practise objections and brief leadership with cited evidence.',
+    hubProblem: 'Reps enter calls unprepared, stalled deals hide conflicting notes, forecasts drift when AI guesses numbers, and shortlist claims lack verifiable source quotes.',
+    hubWorkflow: 'Live in Power CRM: Discovery Coach, Deal Review (click-to-inspect citations & separate follow-up approval), Pipeline Analyst (application-calculated totals), optional server-validated Gemini enhancement with automatic baseline fallback, Commercial Coaching Practice (3 UK scenarios in Live Gemini Role-Play or Scripted Practice with turn-cited rubric debriefs & private-until-shared manager review), Monday Morning Leadership Pack PDF, plus Shortlist evidence checks.',
+    hubGain: 'Every factual observation links to a supplied evidence ID or practice turn, numerical forecasts stay exact, and human approval sits ahead of every CRM task or external action.',
     whereItFits: 'In a regional growth partnership, AI Team helps partners verify candidate shortlist claims against supplied text and review case-linked follow-up drafts before anything goes out.',
     beforeWorkflowResult: {
       before: 'Managers spend hours cross-checking shortlist claims, notes and drafted emails without knowing where each statement came from.',
@@ -634,38 +634,38 @@ const homeServiceGroups = [
     eyebrow: 'TAB 1 · RECRUITMENT & HEADHUNTING',
     intro: 'Targeted headhunting and permanent recruitment grounded in clear commercial scorecards and post-hire priorities.',
     cards: [
-      ['Retained and exclusive search', 'Confidential executive, commercial and regional leadership searches backed by passive mapping and evidence-led shortlists.', '/talent#retained-search'],
-      ['Specialist commercial and operational recruitment', 'Direct search for business development, account leadership and operational management roles.', '/talent#specialist-recruitment'],
-      ['Embedded multi-hire partnerships', 'Coordinated hiring across growing teams and regional markets with shared scorecards and onboarding priorities.', '/talent#multi-hire-partnerships']
+      ['Retained and exclusive search', 'Confidential executive, commercial and regional leadership searches backed by approved role scorecards, separated target employer maps and confidentiality-redacted Client Shortlist PDFs.', '/talent#retained-search'],
+      ['Specialist commercial and operational recruitment', 'Direct search for business development, account leadership and operational management roles with mandatory recruiter judgement at every stage.', '/talent#specialist-recruitment'],
+      ['Embedded multi-hire partnerships & 30/60/90 onboarding', 'Coordinated hiring across growing teams with editable 30-, 60- and 90-day placement onboarding plans and approved coaching handovers.', '/talent#multi-hire-partnerships']
     ]
   },
   {
     id: 'coaching',
     label: 'Coaching & Performance',
     eyebrow: 'TAB 2 · COACHING & PERFORMANCE',
-    intro: 'Practical 1-to-1 and team programmes built around real work habits, weekly reviews and trackable commercial measures.',
+    intro: 'Practical 1-to-1 and team programmes paired with our live Commercial Coaching Practice workspace (Live Gemini Role-Play or Scripted Practice across incumbent-supplier discovery, margin protection and repeat-order expansion).',
     cards: [
-      ['Sales Performance Sprint', 'Sharpen commercial discovery and dated quote follow-up to protect margin and improve conversion.', '/coaching#sales-performance-sprint'],
-      ['Operational Performance Accelerator', 'Establish proactive top-account reviews, pre-meeting preparation and weekly team scorecards.', '/coaching#operational-performance-accelerator'],
-      ['Leadership Accelerator', 'Support newly appointed leaders in running structured 1-to-1s and holding teams to written commitments.', '/coaching#leadership-accelerator'],
-      ['AI Adoption Sprint', 'Embed clear enquiry ownership, reviewed meeting recaps and clean delivery handovers across teams.', '/coaching#ai-adoption-sprint'],
+      ['Sales Performance Sprint', 'Sharpen commercial discovery and margin protection with live objection role-play, turn-cited rubric debriefs and dated CRM follow-ups.', '/coaching#sales-performance-sprint'],
+      ['Operational Performance Accelerator', 'Establish proactive top-account reviews, pre-meeting preparation and weekly Monday Morning Leadership Packs.', '/coaching#operational-performance-accelerator'],
+      ['Leadership Accelerator', 'Support newly appointed leaders in running structured 1-to-1s, private-until-shared coaching reviews and written commitments.', '/coaching#leadership-accelerator'],
+      ['AI Adoption Sprint', 'Embed clear enquiry ownership, server-validated specialist briefs and clean delivery handovers across teams.', '/coaching#ai-adoption-sprint'],
       ['Intelligence-Led Growth Programme', 'Convert verified UK company research and Opportunity Radar hiring signals into qualified regional pipeline.', '/coaching#intelligence-led-growth'],
-      ['Hiring Manager Academy', 'Standardise role scorecards, structured interview evidence and 90-day onboarding handovers.', '/coaching#hiring-manager-academy']
+      ['Hiring Manager Academy', 'Standardise role scorecards, evidence-based candidate assessments and 30/60/90-day onboarding handovers.', '/coaching#hiring-manager-academy']
     ]
   },
   {
     id: 'systems',
     label: 'AI & Business Systems',
     eyebrow: 'TAB 3 · AI & BUSINESS SYSTEMS',
-    intro: 'Seven focused systems built around human approvals — compare what is Live in Power CRM, Tested locally · walkthrough available or Sample-data demo.',
+    intro: 'Seven focused systems built around human approvals — with live Power CRM Commercial Specialists, Coaching Practice, Headhunting, Leadership Pack PDFs and multi-device Firestore sync.',
     cards: [
-      ['CRM', 'Prepare for meetings, capture reviewed decisions and run live Power CRM pipelines alongside separate Business and Personal CRM.', '/crm'],
-      ['Communications', 'Give every inbound enquiry a named owner, source-cited reply draft and timed next step.', '/communications'],
-      ['Sales & Intelligence', 'Find businesses by industry and area, verify public records and prioritise dated quote follow-ups.', '/sales-intelligence'],
-      ['Business Delivery', 'Turn approved client milestones into internal billing drafts and manage live Power CRM overdue-invoice checks.', '/business-delivery'],
+      ['CRM', 'Run live Power CRM pipelines, Headhunting mandates, confidentiality-redacted Shortlist PDFs, 30/60/90 onboarding plans and separate Business & Personal CRM.', '/crm'],
+      ['Communications', 'Give every inbound enquiry a named owner, approved UK knowledge base, British voice preview, Test Studio and timed callback requests.', '/communications'],
+      ['Sales & Intelligence', 'Find UK businesses by industry and area, verify Companies House records, prioritise dated follow-ups and track signal-to-outcome funnels.', '/sales-intelligence'],
+      ['Business Delivery', 'Accept won-deal handovers without duplicates, track delivery milestones, inspect evidence history and prepare billing readiness checks.', '/business-delivery'],
       ['Automation', 'Inspect won-deal handovers awaiting approval, view attempt history and verify what can safely retry.', '/automation'],
-      ['AI Team', 'Compare shortlist claims against exact source quotes and review case-linked drafts before approval.', '/ai-team'],
-      ['Marketing & Social Media', 'Plan a cited campaign test, reuse approved copy across channels and compare imported pipeline outcomes.', '/marketing-social-media']
+      ['AI Team & Commercial Specialists', 'Run Discovery Coach, Deal Review, Pipeline Analyst (optional server-validated Gemini), Live Gemini Coaching Role-Play and Monday Morning Leadership Packs.', '/ai-team'],
+      ['Marketing & Social Media', 'Plan a cited campaign test, reuse approved copy across channels and compare imported pipeline outcomes without guessed finance figures.', '/marketing-social-media']
     ]
   }
 ];
@@ -678,7 +678,7 @@ const homeFinalAction = () => `<section class="wrap cta cta-signature" id="home-
 
 export const partnershipHome = `<section class="hero offer-hero hero-handshake"><img src="assets/handshake-hero.jpg" alt="Power-Up Talent commercial leadership partnership handshake" class="hero-photo-bg" width="900" height="885" fetchpriority="high"><div class="video-overlay handshake-overlay"></div><div class="wrap hero-grid hero-grid-single"><div>${eyebrow('UK GROWTH PARTNERSHIPS · RECRUITMENT, COACHING &amp; SYSTEMS')}<h1 style="color:#ffffff!important">Build the team to win more of the right work.</h1><p class="hero-copy">Power-Up Talent helps UK businesses recruit the right people, improve how their teams sell, and put practical systems in place to follow through. Start with one priority or agree a joined-up growth plan.</p><div class="actions">${button('Discuss your growth plans', '/contact?interest=Regional%20growth%20partnership')}${button('See how we partner', '/partnerships', true)}</div><p class="hero-candidate-link"><a href="/contact?path=candidate#candidate-path">Considering a confidential career move? Confidential candidate enquiry ↗</a></p></div></div></section>${homeHowWeWork()}${homeExploreServices()}${homeFinalAction()}`;
 
-export const aiServicesPage = `<section class="page-hero"><video autoplay loop muted playsinline preload="metadata" class="hero-video-bg" aria-hidden="true"><source src="assets/videos/ai-hero.mp4" type="video/mp4"></video><div class="video-overlay"></div><div class="wrap">${eyebrow('POWER-UP TALENT | AI &amp; BUSINESS SYSTEMS')}<h1>Seven practical systems for finding work,<br><em>winning deals and delivering it.</em></h1><p>Compare <strong>Live in Power CRM</strong> capabilities, <strong>Tested locally · walkthrough available</strong> workflows, <strong>Sample-data demos</strong> and <strong>Requires provider setup</strong> integrations across CRM, Communications, Sales &amp; Intelligence, Business Delivery, Automation, AI Team and Marketing &amp; Social Media.</p><div class="actions">${button('Request a walkthrough', enquiry('AI services walkthrough'))}${button('Try Sample-data demo', '/dashboard', true)}${button('Sign in to Power CRM', POWER_CRM_URL, true)}</div></div></section><section class="wrap section overview-split overview-split-light"><div>${eyebrow('PRACTICAL SYSTEMS · HUMAN IN CONTROL')}<h2>Built to remove drops between winning work and delivering it.</h2><p class="overview-light-copy">Every platform workflow carries an honest availability label (<strong>Live in Power CRM</strong>, <strong>Tested locally · walkthrough available</strong>, <strong>Requires provider setup</strong>, <strong>Sample-data demo</strong> or <strong>Planned</strong>) so teams know exactly what works today and where manual review gates sit.</p></div><figure class="overview-media-light" style="margin:0"><img src="assets/commercial-systems-meeting.webp" alt="Two commercial leaders shaking hands across a boardroom table with growth plans and laptop" width="1024" height="536" loading="eager"><figcaption>Practical systems scoped around commercial decisions — keeping evidence, approvals and customer relationships with people.</figcaption></figure></section>${hubFiveStepJourney()}<section class="ai-overview" aria-labelledby="ai-overview-heading"><div class="wrap"><div class="ai-centred"><h2 id="ai-overview-heading">Explore the seven services</h2></div></div></section>${evidenceToActionWalkthrough()}`;
+export const aiServicesPage = `<section class="page-hero"><video autoplay loop muted playsinline preload="metadata" class="hero-video-bg" aria-hidden="true"><source src="assets/videos/ai-hero.mp4" type="video/mp4"></video><div class="video-overlay"></div><div class="wrap">${eyebrow('POWER-UP TALENT | AI &amp; BUSINESS SYSTEMS')}<h1>Seven practical systems for finding work,<br><em>winning deals and delivering it.</em></h1><p>Compare <strong>Live in Power CRM</strong> capabilities (Commercial Specialists with optional server-validated Gemini, Live Coaching Role-Play, Headhunting &amp; 30/60/90 Onboarding, Branded PDFs, and Monday Morning Leadership Pack) alongside <strong>Sales &amp; Intelligence</strong>, <strong>Communications</strong>, <strong>Business Delivery</strong>, <strong>Automation</strong>, <strong>AI Team</strong> and <strong>Marketing &amp; Social Media</strong>.</p><div class="actions">${button('Request a walkthrough', enquiry('AI services walkthrough'))}${button('Try Sample-data demo', '/dashboard', true)}${button('Sign in to Power CRM', POWER_CRM_URL, true)}</div><div class="all-sector-strip" style="margin-top:20px;background:rgba(17,22,24,0.72);border-color:rgba(229,178,42,0.35)"><span class="all-sector-label" style="color:#E5B22A">LIVE WORKSPACES</span><div class="all-sector-pills"><a class="sector-pill" href="https://power-up-crm-portal.web.app" target="_blank" rel="noopener">Power CRM ↗</a><a class="sector-pill" href="https://power-up-sales.web.app" target="_blank" rel="noopener">Sales &amp; Intelligence ↗</a><a class="sector-pill" href="https://power-up-communications.web.app" target="_blank" rel="noopener">Communications ↗</a><a class="sector-pill" href="https://power-up-delivery.web.app" target="_blank" rel="noopener">Business Delivery ↗</a><a class="sector-pill" href="https://power-up-automation.web.app" target="_blank" rel="noopener">Automation Studio ↗</a><a class="sector-pill" href="https://power-up-ai-employee.web.app" target="_blank" rel="noopener">AI Command Centre ↗</a><a class="sector-pill" href="https://power-up-marketing.web.app" target="_blank" rel="noopener">Marketing ↗</a></div></div></div></section><section class="wrap section overview-split overview-split-light"><div>${eyebrow('PRACTICAL SYSTEMS · HUMAN IN CONTROL')}<h2>Built to remove drops between winning work and delivering it.</h2><p class="overview-light-copy">Every platform workflow carries an honest availability label (<strong>Live in Power CRM</strong>, <strong>Tested locally · walkthrough available</strong>, <strong>Requires provider setup</strong>, <strong>Sample-data demo</strong> or <strong>Planned</strong>) so teams know exactly what works today and where manual review gates sit.</p></div><figure class="overview-media-light" style="margin:0"><img src="assets/commercial-systems-meeting.webp" alt="Two commercial leaders shaking hands across a boardroom table with growth plans and laptop" width="1024" height="536" loading="eager"><figcaption>Practical systems scoped around commercial decisions — keeping evidence, approvals and customer relationships with people.</figcaption></figure></section>${hubFiveStepJourney()}<section class="ai-overview" aria-labelledby="ai-overview-heading"><div class="wrap"><div class="ai-centred"><h2 id="ai-overview-heading">Explore the seven services</h2></div></div></section>${evidenceToActionWalkthrough()}`;
 
 const connectedLink = id => `<section class="wrap note-band offer-link-band"><div>${eyebrow('CONNECTED REGIONAL GROWTH SUPPORT')}<h2>Explore all seven systems in one view.</h2><p>Compare CRM, Communications, Sales &amp; Intelligence, Business Delivery, Automation, AI Team and Marketing &amp; Social Media with verified availability labels.</p></div><div class="actions">${button('Explore AI & Business Systems', '/platforms', true)}</div></section>`;
 
