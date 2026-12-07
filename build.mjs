@@ -178,8 +178,8 @@ const talent =
   ) +
   `<section class="wrap section" id="recruitment-offerings">${sectionHead(
     'WHO IT HELPS &amp; WHAT YOU GET',
-    'Three ways we recruit<br>across commercial and operational teams.',
-    'Every search begins with a written role scorecard, maps passive talent discreetly across your market and hands over 90-day onboarding priorities.'
+    'Cuts out weeks of CV sifting —<br>putting you in front of proven finalists.',
+    'Every search begins with a written role scorecard so hiring directors skip 60 raw CVs and spend interview hours with 3 pre-qualified finalists stepped straight into 30/60/90-day onboarding plans.'
   )}<div class="cards">${[
     [
       'retained-search',
@@ -220,8 +220,8 @@ const coaching =
   ) +
   `<section class="wrap section" id="programmes">${sectionHead(
     'WHO IT HELPS &amp; WHAT YOU GET · SIX PROGRAMMES',
-    'Practical work habits, weekly reviews<br>and trackable commercial measures.',
-    'Every programme runs standalone or as part of a Growth Partnership, practised on authorised real work.'
+    'Replace reactive firefighting<br>with structured practice and weekly reviews.',
+    'Rather than repeating the same feedback every week, reps rehearse price pushback and discovery in Commercial Coaching Practice while managers review shared debriefs in the Monday Morning Leadership Pack.'
   )}<div class="cards cards-3col">${[
     [
       'sales-performance-sprint',
