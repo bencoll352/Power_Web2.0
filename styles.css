@@ -4242,3 +4242,14 @@ button, .btn, input, select, textarea, .nav-link, .mobile-nav-link {
     grid-template-columns: 1fr !important;
   }
 }
+.contact-layout > *,
+.path-panel,
+.path-panel form {
+  min-width: 0;
+  max-width: 100%;
+}
+.contact-layout select,
+.contact-layout input,
+.contact-layout textarea {
+  max-width: 100%;
+}
