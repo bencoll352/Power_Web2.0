@@ -28,7 +28,7 @@ const previewData = {
     columns: ['Account / shortlist', 'Meeting brief, recap & pipeline action', 'Named owner', 'Status'],
     rows: [
       ['Northfield Industrial · Meeting brief', 'Before the call: known contacts, open tasks & prior recap loaded (Tested locally)', 'Hannah Brooks', 'active'],
-      ['Reviewed recap · TXT transcript import', 'Drafted recap + 2 commitments -> saved tasks & downloadable follow-up', 'Sarah Jenkins', 'review'],
+      ['Reviewed recap · TXT transcript import', 'Drafted recap + 2 commitments -> saved tasks & downloadable follow-up', 'Alex Morgan', 'review'],
       ['Client shortlist decision · Regional Lead', 'Scoped expiring PIN link: Interested comment recorded for recruiter review', 'Ben Colliss', 'active'],
       ['Personal CRM (Private workspace)', 'Private reconnect cadence · Isolated sign-in & data boundary', 'Ben Colliss', 'complete']
     ],
@@ -46,7 +46,7 @@ const previewData = {
     metrics: [['2', 'Needs human reply'], ['2', 'Source-cited drafts'], ['1', 'Escalated (weak evidence)']],
     columns: ['Conversation / case', 'Shared inbox triage & citation check', 'Owner', 'Status'],
     rows: [
-      ['COM-9F42 · Delivery schedule query', 'Needs human reply · Cited SLA draft awaiting staff review', 'Sarah Jenkins', 'review'],
+      ['COM-9F42 · Delivery schedule query', 'Needs human reply · Cited SLA draft awaiting staff review', 'Alex Morgan', 'review'],
       ['COM-8A10 · Reopened quote thread', 'Needs human reply · Weak evidence escalated for human takeover', 'Client desk', 'active'],
       ['Website chat · Unassigned enquiry', 'Needs human reply · Assign owner & schedule 14:00 callback', 'Unassigned', 'active'],
       ['Approved knowledge reply · Sample', 'Downloadable client follow-up reviewed before sending', 'Client desk', 'complete']
@@ -231,13 +231,13 @@ export function guidedScenarioDemo() {
               <h4>Review meeting recap &amp; confirm follow-ups for Northfield Technical Services</h4>
               <p><strong>Before meeting:</strong> Brief loaded Jordan Smith + open regional recruitment task.<br>
               <strong>After meeting (.txt transcript check):</strong> Proposed recap &amp; dated action logged for review.</p>
-              <p><label style="max-width:380px">Choose simulated follow-up owner <select data-regional-owner><option>Sarah Jenkins (Client Partner · Due Friday)</option><option>Tom Vance (Delivery Lead · Due Monday)</option></select></label></p>
+              <p><label style="max-width:380px">Choose simulated follow-up owner <select data-regional-owner><option>Alex Morgan (Client Partner · Due Friday)</option><option>Tom Vance (Delivery Lead · Due Monday)</option></select></label></p>
               <button type="button" class="button" data-regional-next>Save sample recap &amp; prepare handoff →</button>
             </section>
             <section data-regional-step tabindex="-1" hidden>
               <span class="sig-flag ok">Step 3 · Business Delivery Milestone &amp; Billing Handoff (Simulated CSV / reviewed JSON)</span>
               <h4>Follow approved client milestone through to internal billing draft</h4>
-              <p><strong>Saved CRM owner commitment:</strong> <strong data-regional-owner-display>Sarah Jenkins (Client Partner · Due Friday)</strong><br>
+              <p><strong>Saved CRM owner commitment:</strong> <strong data-regional-owner-display>Alex Morgan (Client Partner · Due Friday)</strong><br>
               <strong>Client Progress Portal:</strong> Client confirmed <em>Approved</em> on Shortlist Milestone Pack.<br>
               <strong>File handoff status:</strong> Reviewed JSON download/upload ready to link into Power CRM Service Desk.</p>
               <button type="button" class="button" data-regional-next>Create internal billing draft &amp; CSV/JSON handoff →</button>
@@ -260,7 +260,7 @@ export function guidedScenarioDemo() {
       </section>
 
       <!-- Scenario 2: Handle an enquiry -->
-      <section role="tabpanel" id="scen-panel-enquiry" aria-labelledby="scen-tab-enquiry" class="scenario-panel" data-scenario-panel="enquiry" hidden data-complete-message="Sample enquiry ENQ-402 assigned to Sarah Jenkins with a 14:00 callback. Needs human reply unassigned count reduced from 2 to 1." data-reset-message="Handle an enquiry scenario reset to unassigned sample state.">
+      <section role="tabpanel" id="scen-panel-enquiry" aria-labelledby="scen-tab-enquiry" class="scenario-panel" data-scenario-panel="enquiry" hidden data-complete-message="Sample enquiry ENQ-402 assigned to Alex Morgan with a 14:00 callback. Needs human reply unassigned count reduced from 2 to 1." data-reset-message="Handle an enquiry scenario reset to unassigned sample state.">
         <div class="scenario-top-bar">
           <div>
             <span class="scenario-step-badge" data-scenario-state-badge>Step 1 of 1 · Ready for your action</span>
@@ -286,10 +286,10 @@ export function guidedScenarioDemo() {
         <div class="scenario-stage scenario-stage-after" data-scenario-after hidden>
           <div class="scenario-record-card resolved">
             <span class="sig-flag ok">Owner Assigned · Callback Scheduled Today 14:00</span>
-            <h4>Ref ENQ-402 · Apex Commercial Group — Owned by Sarah Jenkins</h4>
+            <h4>Ref ENQ-402 · Apex Commercial Group — Owned by Alex Morgan</h4>
             <p>Conversation claimed in the shared inbox. Timed callback scheduled for <strong>Today at 14:00</strong> with approved source citations reviewed and attached.</p>
             <div class="scenario-meta-row">
-              <span><strong>New owner:</strong> Sarah Jenkins (Client Desk)</span>
+              <span><strong>New owner:</strong> Alex Morgan (Client Desk)</span>
               <span><strong>Next action:</strong> Callback due Today 14:00</span>
               <span><strong>Queue status:</strong> Moved from Unassigned to Active</span>
             </div>
@@ -297,7 +297,7 @@ export function guidedScenarioDemo() {
         </div>
         <p class="sr-only" role="status" aria-live="polite" data-scenario-live>Scenario 2 ready: sample enquiry ENQ-402 is currently unassigned.</p>
         <div class="scenario-controls">
-          <button type="button" class="button scenario-action-btn" data-scenario-action>Assign to Sarah Jenkins &amp; schedule 14:00 callback →</button>
+          <button type="button" class="button scenario-action-btn" data-scenario-action>Assign to Alex Morgan &amp; schedule 14:00 callback →</button>
           <button type="button" class="button secondary scenario-reset-btn" data-scenario-reset hidden>Reset scenario ↺</button>
           <div class="scenario-links">
             <a class="text-link" href="/communications">Explore Communications page ↗</a>

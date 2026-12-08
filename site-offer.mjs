@@ -170,7 +170,7 @@ export const aiGroups = [
     ],
     exampleToShow: 'A regional client sends a delivery-schedule question; Communications places it in Needs human reply, drafts a cited response from approved policy, flags weak delivery-slot evidence for escalation, and a supervisor claims the thread with a 14:00 callback.',
     roles: 'Operations directors, client service desks, sales coordinators and commercial managers handling inbound enquiries.',
-    practicalExample: 'Enquiry ENQ-402 arrives in Needs human reply without an owner. The draft cites approved service-level notes and flags unconfirmed Monday slot availability so staff never guess; Sarah Jenkins takes over the thread, confirms the slot manually and schedules a 14:00 callback, while downloadable CRM follow-up notes remain ready for human review.',
+    practicalExample: 'Enquiry ENQ-402 arrives in Needs human reply without an owner. The draft cites approved service-level notes and flags unconfirmed Monday slot availability so staff never guess; Alex Morgan takes over the thread, confirms the slot manually and schedules a 14:00 callback, while downloadable CRM follow-up notes remain ready for human review.',
     relatedIds: ['crm', 'sales'],
     outcomes: [
       ['Shared inbox & Needs human reply first', 'Keeps waiting threads, reopened conversations, missing owners and saved-but-unsent drafts at the top of the queue for immediate human takeover.'],
