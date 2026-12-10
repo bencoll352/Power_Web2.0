@@ -266,7 +266,11 @@ code{overflow-wrap:anywhere;word-break:break-word}
   .scenario-links{display:flex;flex-direction:column;gap:10px}
   .menu-toggle{min-height:44px}
   .header nav a,.service-menu>summary,.service-menu-panel a{min-height:44px;display:flex;align-items:center}
-  input,select,textarea{font-size:16px!important}
+  input,select,textarea{font-size:16px!important;max-width:100%;min-width:0}
+  .contact-layout,.contact-layout>div,.path-panel,.path-panel form,.form-grid,.form-grid>label,.contact-note,.faq-section,.faq-section>div{min-width:0;max-width:100%}
+  .contact-layout h1{font-size:clamp(2rem,8.5vw,3rem);line-height:1.08;overflow-wrap:break-word}
+  .contact-layout .email-link{overflow-wrap:anywhere;max-width:100%}
+  .contact-layout form{padding:20px}
 }
 @media(max-width:640px){
   .process-list{grid-template-columns:1fr}

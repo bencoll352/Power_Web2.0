@@ -550,7 +550,7 @@ export function professionalShell(html, id) {
   if (id === 'platforms' || id === 'intelligence') html = html.replace('</main>', selectedProductScreens() + '</main>');
   return html.replace(/(<nav id="navigation"[^>]*>)([\s\S]*?)(<\/nav>)/, (_, start, links, end) => start + links
     .replace(/<a\s+(?:aria-current="page" )?href="\/?talent(?:\.html)?">Services<\/a>/, servicesDropdown) + end)
-    .replace('</head>', '<link rel="stylesheet" href="product-screenshots.css?v=1"><link rel="stylesheet" href="professional.css?v=16.0"><script src="dashboard-preview.js?v=16.0" defer></script></head>')
+    .replace('</head>', '<link rel="stylesheet" href="product-screenshots.css?v=1"><link rel="stylesheet" href="professional.css?v=16.1"><script src="dashboard-preview.js?v=16.0" defer></script></head>')
     .replace(/href="styles\.css\?v=[\d.]+"/, 'href="styles.css?v=14.0"')
     .replace(/href="ai-services\.css\?v=[\d.]+"/, 'href="ai-services.css?v=14.0"')
     .replace('src="app.js"', 'src="enquiry-config.js?v=1" defer></script><script src="app.js?v=4"')
