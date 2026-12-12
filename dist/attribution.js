@@ -60,7 +60,7 @@
   if (params.has('utm_campaign') || params.has('campaign')) {
     emitUmamiEvent('campaign_landing', campaignCode);
   }
-  if (/^\/(crm|communications|sales-intelligence|business-delivery|automation|ai-team|marketing-social-media|platforms|talent|coaching|partnerships)/.test(path)) {
+  if (/^\/(crm|customer-service|communications|sales-intelligence|business-delivery|automation|ai-team|marketing-social-media|platforms|talent|coaching|partnerships)/.test(path)) {
     emitUmamiEvent('service_page_visit', campaignCode, { service: path.replace(/^\//, '') || 'home' });
   }
 

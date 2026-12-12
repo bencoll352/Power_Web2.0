@@ -55,7 +55,7 @@ const challenges = {
   ],
   market: [
     'Seven platforms.<br>Practical workflows.',
-    'Start with the platform you need most across CRM, Communications, Sales & Intelligence, Delivery, Automation, AI Team and Marketing.',
+    'Start with the platform you need most across CRM, Customer Service, Sales & Intelligence, Delivery, Automation, AI Team and Marketing.',
     'platforms.html',
     'Explore the platforms'
   ],
@@ -249,7 +249,9 @@ pathTabButtons.forEach((btn, idx) => {
 // Interest normalization map for incoming product/service CTAs
 const interestAliases = {
   crm: 'AI services: CRM',
-  communications: 'AI services: Communications',
+  communications: 'AI services: Customer Service',
+  'ai services: communications': 'AI services: Customer Service',
+  'customer-service': 'AI services: Customer Service',
   sales: 'AI services: Sales & Intelligence',
   'sales-intelligence': 'AI services: Sales & Intelligence',
   delivery: 'AI services: Business Delivery',

@@ -21,6 +21,8 @@
       "**/node_modules/**"
     ],
     "redirects": [
+      { "source": "/communications", "destination": "/customer-service", "type": 301 },
+      { "source": "/communications.html", "destination": "/customer-service", "type": 301 },
       { "source": "/intelligence", "destination": "/platforms", "type": 301 },
       { "source": "/intelligence.html", "destination": "/platforms", "type": 301 },
       { "source": "/platform", "destination": "/platforms", "type": 301 },
@@ -53,7 +55,7 @@
       { "source": "/contact", "destination": "/contact.html" },
       { "source": "/dashboard", "destination": "/dashboard.html" },
       { "source": "/crm", "destination": "/crm.html" },
-      { "source": "/communications", "destination": "/communications.html" },
+      { "source": "/customer-service", "destination": "/customer-service.html" },
       { "source": "/sales-intelligence", "destination": "/sales-intelligence.html" },
       { "source": "/business-delivery", "destination": "/business-delivery.html" },
       { "source": "/automation", "destination": "/automation.html" },

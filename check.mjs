@@ -63,7 +63,7 @@ const contact = fs.readFileSync('dist/contact.html', 'utf8');
 
 for (const [id, name] of [
   ['crm', 'CRM'],
-  ['communications', 'Communications'],
+  ['communications', 'Customer Service'],
   ['sales', 'Sales & Intelligence'],
   ['delivery', 'Business Delivery'],
   ['automation', 'Automation'],

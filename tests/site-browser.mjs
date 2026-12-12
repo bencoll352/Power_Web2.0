@@ -54,7 +54,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   const productPages = [
     'crm.html',
-    'communications.html',
+    'customer-service.html',
     'sales-intelligence.html',
     'business-delivery.html',
     'automation.html',
@@ -221,7 +221,7 @@ try {
     throw Error('Regional growth walkthrough reset did not restore step 1');
   }
   const scenarios = [
-    ['enquiry', 'AI services: Communications'],
+    ['enquiry', 'AI services: Customer Service'],
     ['quote', 'AI services: Sales & Intelligence'],
     ['handover', 'AI services: Business Delivery']
   ];
@@ -283,7 +283,7 @@ try {
     ['/platforms', ['#from-search-to-billing', '#evidence-to-action']],
     ['/partnerships', ['#five-steps', '#ways-to-start']],
     ['/crm', ['#live-power-crm-briefing', '#meeting-prep', '#workspaces', '#client-shortlist-decisions', '#representative-example']],
-    ['/communications', ['#representative-example']],
+    ['/customer-service', ['#representative-example']],
     ['/sales-intelligence', ['#lead-discovery', '#opportunity-radar', '#representative-example']],
     ['/business-delivery', ['#billing-drafts', '#live-power-crm-briefing', '#representative-example']],
     ['/automation', ['#live-power-crm-briefing', '#representative-example']],
