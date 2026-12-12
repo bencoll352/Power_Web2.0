@@ -138,20 +138,20 @@ export const aiGroups = [
     displayTitle: 'Shared Communications',
     bucket: 'manage-retain',
     bestFor: 'Operations leads, client service managers and commercial coordinators',
-    hubLine: 'Stops customer enquiries falling through the cracks — routing every question to a named owner with approved wording and a timed callback.',
+    hubLine: 'Give customers a clear next step. They can ask by voice or chat, and your team can pick up the conversation without starting again.',
     hubProblem: 'Enquiry follow-up varies across teams, waiting or reopened threads sit behind saved drafts, and staff lack approved source citations.',
-    hubWorkflow: 'Incoming enquiry → reply draft grounded in approved knowledge with source citations → human takeover or dated callback (Needs human reply queue) → reviewed CRM handoff where configured.',
+    hubWorkflow: 'Browser voice or website chat → grounded answer from approved knowledge with source citations → human takeover or confirmed callback in the Shared Inbox → reviewed CRM handoff where configured.',
     hubGain: 'Consistent team-by-team enquiry ownership so no incoming quote request or reopened conversation disappears without a dated follow-up.',
     whereItFits: 'In a regional growth partnership, Communications stops enquiries leaking across teams by giving every inbound thread a named owner, a cited draft and a timed callback.',
     beforeWorkflowResult: {
       before: 'Inbound enquiries are answered inconsistently across locations, and saved drafts look like completed replies while clients stay waiting.',
       workflow: 'Enquiries enter the shared inbox; Needs human reply highlights waiting, reopened or unowned threads; staff inspect source-cited drafts from approved knowledge, take over or set a dated callback, and pass reviewed handoffs onward.',
-      result: 'Every enquiry shows a named owner, verified source policy and a timed next step — keeping external channels cleanly gated until configured.'
+      result: 'Every enquiry shows a named owner, verified source policy and a timed next step — keeping external phone/SIP channels separately priced and gated until approved.'
     },
-    outcomeLine: 'Give every enquiry an owner and a next step with source-cited drafts, weak-evidence escalation and the Needs human reply queue.',
+    outcomeLine: 'Give customers a clear next step. They can ask by voice or chat, and your team can pick up the conversation without starting again.',
     short: 'Every enquiry owned, with no chasing.',
-    plainBenefit: 'Stops customer enquiries falling through the cracks — routing every question to a named owner with approved wording and a timed callback.',
-    cardCopy: 'Stops customer enquiries falling through the cracks — routing every question to a named owner with approved wording and a timed callback.',
+    plainBenefit: 'Give customers a clear next step. They can ask by voice or chat, and your team can pick up the conversation without starting again.',
+    cardCopy: 'Give customers a clear next step. They can ask by voice or chat, and your team can pick up the conversation without starting again.',
     actionSummary: 'Filter waiting, reopened or unowned threads under Needs human reply, review source citations and take over directly.',
     description: 'Shared inbox surfacing Needs human reply threads first, drafting responses strictly from approved knowledge with source citations, escalating weak evidence to staff and supporting reviewed CRM handoffs.',
     benefit: 'Standardise enquiry handling across teams so unassigned or reopened threads always receive a named owner and timed callback.',
@@ -164,18 +164,19 @@ export const aiGroups = [
       'Staff spend time hunting for approved SLA, warranty or opening-hours wording before answering.'
     ],
     whatWeOffer: [
-      'Shared inbox & Needs human reply filter (Tested locally · walkthrough available): surfaces waiting, reopened and unowned threads alongside saved drafts that still require human sending.',
-      'Source-cited reply drafts & escalation (Tested locally · walkthrough available): grounds suggestions in approved company knowledge with citations and escalates when evidence is weak.',
-      'Human takeover, dated callbacks & reviewed handoffs: CRM meeting follow-up stays a downloadable, reviewed handoff, while direct CRM handoff and external channels live in Requires provider setup.'
+      'AI Support Desk Agent (Tested locally · walkthrough available) — Give your team the case history, relevant guidance and a draft reply in one place, so customers spend less time repeating themselves.',
+      'AI Voice Receptionist (Tested locally · walkthrough available) — Let website visitors ask a question aloud and request a callback when they need a person.',
+      'AI Website Chat Agent (Tested locally · walkthrough available) — Answer routine questions from information you approve and pass the conversation to your team when needed.',
+      'Combined Customer Service (Tested locally · walkthrough available) — Let customers talk or type, then give your team the context to pick up where they left off.'
     ],
     exampleToShow: 'A regional client sends a delivery-schedule question; Communications places it in Needs human reply, drafts a cited response from approved policy, flags weak delivery-slot evidence for escalation, and a supervisor claims the thread with a 14:00 callback.',
     roles: 'Operations directors, client service desks, sales coordinators and commercial managers handling inbound enquiries.',
     practicalExample: 'Enquiry ENQ-402 arrives in Needs human reply without an owner. The draft cites approved service-level notes and flags unconfirmed Monday slot availability so staff never guess; Alex Morgan takes over the thread, confirms the slot manually and schedules a 14:00 callback, while downloadable CRM follow-up notes remain ready for human review.',
-    relatedIds: ['crm', 'sales'],
+    relatedIds: ['crm', 'sales', 'automation', 'ai-team'],
     outcomes: [
-      ['Shared inbox & Needs human reply first', 'Keeps waiting threads, reopened conversations, missing owners and saved-but-unsent drafts at the top of the queue for immediate human takeover.'],
-      ['Source-cited drafts & weak-evidence escalation', 'Reply drafts link directly to approved knowledge entries and escalate automatically to a person whenever source support is weak.'],
-      ['Reviewed CRM handoff & external channels', 'Treats meeting follow-ups as downloadable, reviewed handoffs and keeps direct CRM integration plus Twilio/WhatsApp/email/calendar connections in Requires provider setup.']
+      ['AI Support Desk Agent (staff review mode)', 'Summarises case history, facts and approved guidance into an editable customer-safe draft with SLA breach warnings and explicit staff review before sending.'],
+      ['AI Voice Receptionist (browser microphone)', 'Speaks short, sourced answers using local UK neural speech (Kokoro + faster-whisper), handles barge-in interruptions and logs confirmed callbacks without external API fees.'],
+      ['AI Website Chat Agent & seamless handoff', 'Provides cited answers, switches smoothly from voice to chat without losing context, and pauses AI immediately when a person takes over.']
     ],
     featureGroups: [
       ['Shared inbox & Needs human reply queue (Tested locally · walkthrough available)', 'Surfaces incoming enquiries, waiting conversations, reopened threads, missing owners and saved drafts still awaiting a human reply.'],
